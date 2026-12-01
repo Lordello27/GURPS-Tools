@@ -2,4 +2,6 @@ Developing a tool to generate NPCs for GURPS, it will work for both Medieval and
 
 You may export it to GCS.
 
+Maybe I'll build a random encounter generator as well.
+
 It will have a seed so you can share your creations.
