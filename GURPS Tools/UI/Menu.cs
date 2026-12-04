@@ -9,12 +9,10 @@ class InitialMenu
             Console.WriteLine("Escolha, digitando o número correspondente, entre as opções para NPC:\n1 - Weak\n2 - Average\n3 - Strong");
             
             string? usertype = Console.ReadLine();
-
-             if ((int.TryParse(usertype, out choice)) && Enum.IsDefined(typeof(NpcTypes), choice)) //conferir se é int e se tá dentro do enum NpcTypes.cs
-             {
-                return (NpcTypes)choice; //TypeCast para converter int em enum.
-             }
-            
+            if (int.TryParse(usertype, out choice) && Enum.IsDefined(typeof(NpcTypes), choice)) //conferir se é int e se tá dentro do enum NpcTypes.cs
+            {
+                return (NpcTypes)choice; //TypeCast para converter int em enum. A função retorna o enum.
+            }
             Console.WriteLine("\nPor favor, escolha somente o número das opções\n");
         }
 
