@@ -1,7 +1,7 @@
-class PrimaryAttributes
+class PrimaryAttributes //O molde.
 {
-    public int HP { get; set; }
-    public int FP { get; set; }
+    public int HP { get; set; } //Tudo aqui são propriedades (dados) que objetos criados com esse molde vão ter.
+    public int FP { get; set; } //get e set -> permite ler, permite alterar.
     public int ST { get; set; }
     public int DX { get; set; }
     public int IQ { get; set; }
