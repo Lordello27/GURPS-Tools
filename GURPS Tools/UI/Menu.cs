@@ -1,6 +1,6 @@
 class InitialMenu
 {
-    public static NpcTypes AskType() //método público, estático, que devolve o tipo NpcTypes com nome AskType.
+    public static NpcTypes AskType() //método público, estático, do tipo NpcTypes com nome AskType.
     {
         int choice;
 
@@ -22,3 +22,7 @@ class InitialMenu
     }
 
 }
+
+//Como o método é estático, não preciso criar um objeto antes para chamá-lo.
+//Se não fosse static, seria objeto.Método(parâmetro)
+//Como é static, fica classe/tipo.Método(parâmetro)
