@@ -1,4 +1,4 @@
-﻿NpcTypes escolhido = InitialMenu.AskType();
+﻿NpcTypes userchoice = InitialMenu.AskType();
 
-Console.WriteLine($"Você escolheu: {escolhido}");
+Console.WriteLine($"Você escolheu: {userchoice}");
 
