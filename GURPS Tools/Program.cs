@@ -1,7 +1,7 @@
 ﻿while (true)
 {
     NpcTypes userchoice = InitialMenu.AskType(); //Variável userchoice, do tipo NpcTypes, é igual ao método do tipo/classe InitialMenu de nome AskType.
-    Console.WriteLine($"\n-------------------------\nVocê escolheu: {userchoice}\n-------------------------\n"); //Basicamente, estou salvando na variável userchoice (enum) a operação da função AskType().
+    Console.WriteLine($"\n-------------------------\nYou have chosen: {userchoice}\n-------------------------\n"); //Basicamente, estou salvando na variável userchoice (enum) a operação da função AskType().
 
     PrimaryAttributes PA = PrimaryAttributesGenerator.Generate(userchoice); //Uma variável PA (PrimaryAttributes) que chama a função Generate(Parâmetros - > userchoice).
     SecondaryAttributes SA = SecondaryAttributesGenerator.Generate(userchoice);
@@ -12,7 +12,7 @@
     while (true)
     {
 
-        Console.WriteLine("\n-------------------------\n1 - Criar nova ficha\n2 - Fechar programa\n-------------------------");
+        Console.WriteLine("\n-------------------------\n1 - Create new character sheet\n2 - Close program\n-------------------------");
         string? option = Console.ReadLine();
 
         if (option == "1")
@@ -27,7 +27,7 @@
 
         else
         {
-            Console.WriteLine("\nEscolha dentre as opções.");
+            Console.WriteLine("\nPlease select one of the valid options.\n");
         }
     }
     
