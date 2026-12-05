@@ -18,4 +18,9 @@ class SecondaryAttributes
         Smell = smell;
         Touch = touch;
     }
+
+    public string ShowAttributes() // Método para exibir uma Array.
+    {
+        return $"\nSecondary Attributes:\n\nWill: {Will,2}\tPerception: {Perception,2}\nVision: {Vision,2}\tHearing: {Hearing,2}\nTaste: {Taste,2}\tSmell: {Smell,2}\nTouch: {Touch,2}";
+    }
 }

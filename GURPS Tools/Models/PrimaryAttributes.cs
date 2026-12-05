@@ -21,7 +21,7 @@ class PrimaryAttributes //O molde.
 
     public string ShowAttributes() // Método para exibir uma Array.
     {
-        return $"HP: {HP,2}\tFP: {FP,2}\n\nST: {ST,2}\tDX: {DX,2}\nIQ: {IQ,2}\tHT: {HT,2}\n";
+        return $"Primary Attributes:\n\nHP: {HP,2}\tFP: {FP,2}\n\nST: {ST,2}\tDX: {DX,2}\nIQ: {IQ,2}\tHT: {HT,2}\n";
     }
 }
 
