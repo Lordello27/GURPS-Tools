@@ -1,12 +1,12 @@
 class InitialMenu
 {
-    public static NpcTypes AskType() //método público, estático, do tipo NpcTypes com nome AskType.
+    public static NpcTypes AskNPCType() //método público, estático, do tipo NpcTypes com nome AskType.
     {
         int choice;
 
         while (true)
         {
-            Console.WriteLine("Choose between these NPC option by typing their number:\n1 - Weak\n2 - Average\n3 - Strong\n");
+            Console.WriteLine("Choose between these NPC options by typing their number:\n1 - Weak\n2 - Average\n3 - Strong\n");
             
             string? usertype = Console.ReadLine();
             if (int.TryParse(usertype, out choice) && Enum.IsDefined(typeof(NpcTypes), choice)) //conferir se é int e se tá dentro do enum NpcTypes.cs
@@ -18,7 +18,22 @@ class InitialMenu
 
         
     }
-    public static 
+    public static NameTypes AskNPCNameTypes()
+    {
+        int choice;
+
+        while (true)
+        {
+            Console.WriteLine("Choose between these names options by typing their number:\n1 - Japanese Woman\n2 - Japanese Man\n3 - English Woman\n4 - English Man\n5 - Russian Woman\n6 - Russian Man\n7 - Medieval Woman\n8 - Medieval Man\n");
+            
+            string? usertype = Console.ReadLine();
+            if (int.TryParse(usertype, out choice) && Enum.IsDefined(typeof(NameTypes), choice))
+            {
+                return (NameTypes)choice;
+            }
+            Console.WriteLine("\nPlease select one of the valid options.\n");
+        }
+    }
 }
 
 //Como o método é estático, não preciso criar um objeto antes para chamá-lo.

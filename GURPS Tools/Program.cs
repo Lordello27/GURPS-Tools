@@ -5,11 +5,14 @@ Console.WriteLine($"{DescriptionGenerator.HairSelector()}");
 Console.WriteLine($"{DescriptionGenerator.HandSelector()}");
 while (true)
 {
-    NpcTypes userchoice = InitialMenu.AskType(); //Variável userchoice, do tipo NpcTypes, é igual ao método do tipo/classe InitialMenu de nome AskType.
-    Console.WriteLine($"\n-------------------------\nYou have chosen: {userchoice}\n-------------------------\n"); //Basicamente, estou salvando na variável userchoice (enum) a operação da função AskType().
+    NpcTypes userchoiceNPCTypes = InitialMenu.AskNPCType(); //Variável userchoiceNPCTypes, do tipo NpcTypes, é igual ao método do tipo/classe InitialMenu de nome AskType.
+    Console.WriteLine($"\n-------------------------\nYou have chosen: {userchoiceNPCTypes}\n-------------------------\n"); //Basicamente, estou salvando na variável userchoiceNPCTypes (enum) a operação da função AskType().
+    NameTypes userchoiceNameTypes = InitialMenu.AskNPCNameTypes();
+    Console.WriteLine($"\n-------------------------\nYou have chosen: {userchoiceNameTypes}\n-------------------------\n");
 
-    PrimaryAttributes PA = PrimaryAttributesGenerator.Generate(userchoice); //Uma variável PA (PrimaryAttributes) que chama a função Generate(Parâmetros - > userchoice).
-    SecondaryAttributes SA = SecondaryAttributesGenerator.Generate(userchoice);
+    PrimaryAttributes PA = PrimaryAttributesGenerator.Generate(userchoiceNPCTypes); //Uma variável PA (PrimaryAttributes) que chama a função Generate(Parâmetros - > userchoiceNPCTypes).
+    SecondaryAttributes SA = SecondaryAttributesGenerator.Generate(userchoiceNPCTypes);
+    // DescriptionGenerator DG = 
 
     Console.WriteLine($"{PA.ShowAttributes()}"); //Chama a função ShowAttributes.
     Console.WriteLine($"{SA.ShowAttributes()}");
