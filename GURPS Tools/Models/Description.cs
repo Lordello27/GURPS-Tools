@@ -23,4 +23,8 @@ class Description
         Skin = skin;
         Hand = hand;
     }
+    public string ShowAttributes() // Método para exibir uma Array.
+    {
+    return $"Primary Attributes:\n\nName: {Name,2}\tOrganization: {Organization,2}\nGender: {Gender,2}\tAge: {Age,2}\nHeight: {Height,2}\tWeight: {Weight,2}\nHair: {Hair,2}\tEyes: {Eyes,2}\nSkin: {Skin,2}\nHand: {Hand,2}";
+    }
 }

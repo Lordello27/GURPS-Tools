@@ -1,8 +1,8 @@
-﻿Console.WriteLine($"{DescriptionGenerator.japanesewomanArraySizeFinder()}"); //Provisório, só pra ver o tamanho das Arrays de nomes.
-Console.WriteLine($"{DescriptionGenerator.NameSelector()}");
-Console.WriteLine($"{DescriptionGenerator.GenderSelector()}");
-Console.WriteLine($"{DescriptionGenerator.HairSelector()}");
-Console.WriteLine($"{DescriptionGenerator.HandSelector()}");
+﻿// Console.WriteLine($"{DescriptionGenerator.japanesewomanArraySizeFinder()}"); //Provisório, só pra ver o tamanho das Arrays de nomes.
+// Console.WriteLine($"{DescriptionGenerator.NameSelector()}");
+// Console.WriteLine($"{DescriptionGenerator.GenderSelector()}");
+// Console.WriteLine($"{DescriptionGenerator.HairSelector()}");
+// Console.WriteLine($"{DescriptionGenerator.HandSelector()}");
 while (true)
 {
     NpcTypes userchoiceNPCTypes = InitialMenu.AskNPCType(); //Variável userchoiceNPCTypes, do tipo NpcTypes, é igual ao método do tipo/classe InitialMenu de nome AskType.
@@ -12,10 +12,11 @@ while (true)
 
     PrimaryAttributes PA = PrimaryAttributesGenerator.Generate(userchoiceNPCTypes); //Uma variável PA (PrimaryAttributes) que chama a função Generate(Parâmetros - > userchoiceNPCTypes).
     SecondaryAttributes SA = SecondaryAttributesGenerator.Generate(userchoiceNPCTypes);
-    // DescriptionGenerator DG = 
+    Description DG = DescriptionGenerator.Generate(userchoiceNameTypes);
 
     Console.WriteLine($"{PA.ShowAttributes()}"); //Chama a função ShowAttributes.
     Console.WriteLine($"{SA.ShowAttributes()}");
+    Console.WriteLine($"{DG.ShowAttributes()}");
 
     while (true)
     {

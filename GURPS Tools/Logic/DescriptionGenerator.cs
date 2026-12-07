@@ -8,13 +8,51 @@ class DescriptionGenerator
     public static readonly string[] eyes = {"Test"};
     public static readonly string[] skin = {"Test"};
     public static readonly string[] hand = {"Right-Handed", "Left-Handed"};
-    public static string NameSelector()
+    public static string NameSelector(NameTypes type)
     {
-        int arraysize = japanesewoman.Length;
-        int arraylocation = Random.Shared.Next(0, arraysize);
+        if (type == NameTypes.JapaneseWoman)
+        {
+            int arraysize = japanesewoman.Length;
+            int arraylocation = Random.Shared.Next(0, arraysize);
 
-        string namechoice = japanesewoman[arraylocation];
-        return namechoice;
+            string namechoice = japanesewoman[arraylocation];
+            return namechoice;
+        }
+        else if (type == NameTypes.JapaneseMan)
+        {
+           Console.WriteLine("Test");
+           return "test";
+        }
+        else if (type == NameTypes.EnglishWoman)
+        {
+            Console.WriteLine("Test");
+            return "test";
+        }
+        else if (type == NameTypes.EnglishMan)
+        {
+            Console.WriteLine("Test");
+            return "test";
+        }
+        else if (type == NameTypes.RussianWoman)
+        {
+            Console.WriteLine("Test");
+            return "test";
+        }
+        else if (type == NameTypes.RussianMan)
+        {
+            Console.WriteLine("Test");
+            return "test";
+        }
+        else if (type == NameTypes.MedievalWoman)
+        {
+            Console.WriteLine("Test");
+            return "test";
+        }
+        else
+        {
+            Console.WriteLine("Test");
+            return "test";
+        }
     }
         public static string OrganizationSelector()
     {
@@ -57,14 +95,14 @@ class DescriptionGenerator
     }
     public static string HandSelector()
     {
-        int arraylocation = Random.Shared.Next(0, 1);
+        int arraylocation = Random.Shared.Next(0, hand.Length);
 
         string handchoice = hand[arraylocation];
         return handchoice;
     }
-    public static Description Generate() //Esse método vai pegar todos os returns dos métodos acima e criar um novo objeto da Classe Description, com todas as propriedades definidas pelo Constructor.
+    public static Description Generate(NameTypes type) //Esse método vai pegar todos os returns dos métodos acima e criar um novo objeto da Classe Description, com todas as propriedades definidas pelo Constructor.
     {
-        string name = DescriptionGenerator.NameSelector();
+        string name = DescriptionGenerator.NameSelector(type);
         string organization = DescriptionGenerator.OrganizationSelector();
         string gender = DescriptionGenerator.GenderSelector();
         string age = "agetest"; //TODO mudar para int.

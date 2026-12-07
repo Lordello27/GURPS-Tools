@@ -6,8 +6,8 @@ class PrimaryAttributesGenerator
         int max;
         if (type == NpcTypes.Weak)
         {
-             min = 6;
-             max = 10;
+            min = 6;
+            max = 10;
         }
 
         else if (type == NpcTypes.Average)
