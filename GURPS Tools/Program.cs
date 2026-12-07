@@ -1,4 +1,7 @@
-﻿while (true)
+﻿Console.WriteLine($"{DescriptionGenerator.ArraySizeFinder()}"); //Provisório, só pra ver o tamanho das Arrays de nomes.
+Console.WriteLine($"{DescriptionGenerator.NameSelector()}");
+
+while (true)
 {
     NpcTypes userchoice = InitialMenu.AskType(); //Variável userchoice, do tipo NpcTypes, é igual ao método do tipo/classe InitialMenu de nome AskType.
     Console.WriteLine($"\n-------------------------\nYou have chosen: {userchoice}\n-------------------------\n"); //Basicamente, estou salvando na variável userchoice (enum) a operação da função AskType().
@@ -30,6 +33,4 @@
             Console.WriteLine("\nPlease select one of the valid options.\n");
         }
     }
-    
 }
-
