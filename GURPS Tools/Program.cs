@@ -1,6 +1,8 @@
-﻿Console.WriteLine($"{DescriptionGenerator.ArraySizeFinder()}"); //Provisório, só pra ver o tamanho das Arrays de nomes.
+﻿Console.WriteLine($"{DescriptionGenerator.japanesewomanArraySizeFinder()}"); //Provisório, só pra ver o tamanho das Arrays de nomes.
 Console.WriteLine($"{DescriptionGenerator.NameSelector()}");
-
+Console.WriteLine($"{DescriptionGenerator.GenderSelector()}");
+Console.WriteLine($"{DescriptionGenerator.HairSelector()}");
+Console.WriteLine($"{DescriptionGenerator.HandSelector()}");
 while (true)
 {
     NpcTypes userchoice = InitialMenu.AskType(); //Variável userchoice, do tipo NpcTypes, é igual ao método do tipo/classe InitialMenu de nome AskType.

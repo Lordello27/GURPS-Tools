@@ -18,7 +18,7 @@ class InitialMenu
 
         
     }
-
+    public static 
 }
 
 //Como o método é estático, não preciso criar um objeto antes para chamá-lo.
