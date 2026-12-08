@@ -11,10 +11,14 @@ while (true)
     Console.WriteLine($"\n-------------------------\nYou have chosen: {userChoiceNameTypes}\n-------------------------\n");
     AgeTypes userChoiceAgeTypes = InitialMenu.AskNPCAgeType();
     Console.WriteLine($"\n-------------------------\nYou have chosen: {userChoiceAgeTypes}\n-------------------------\n");
+    HeightTypes userChoiceHeightTypes = InitialMenu.AskNPCHeightType();
+    Console.WriteLine($"\n-------------------------\nYou have chosen: {userChoiceHeightTypes}\n-------------------------\n");
+    WeightTypes userChoiceWeightTypes = InitialMenu.AskNPCWeightType();
+    Console.WriteLine($"\n-------------------------\nYou have chosen: {userChoiceWeightTypes}\n-------------------------\n");
 
     PrimaryAttributes PA = PrimaryAttributesGenerator.Generate(userChoiceNPCTypes); //Uma variável PA (PrimaryAttributes) que chama a função Generate(Parâmetros - > userchoiceNPCTypes).
     SecondaryAttributes SA = SecondaryAttributesGenerator.Generate(userChoiceNPCTypes);
-    Description DG = DescriptionGenerator.Generate(userChoiceNameTypes, userChoiceAgeTypes);
+    Description DG = DescriptionGenerator.Generate(userChoiceNameTypes, userChoiceAgeTypes, userChoiceHeightTypes, userChoiceWeightTypes);
 
     Console.WriteLine(DG.ShowAttributes()); //Chama a função ShowAttributes.
     Console.WriteLine(PA.ShowAttributes());

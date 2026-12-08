@@ -15,8 +15,6 @@ class InitialMenu
             }
             Console.WriteLine("\nPlease select one of the valid options.\n");
         }
-
-        
     }
     public static NameTypes AskNPCNameType()
     {
@@ -46,6 +44,38 @@ class InitialMenu
             if (int.TryParse(usertype, out choice) && Enum.IsDefined(typeof(AgeTypes), choice))
             {
                 return (AgeTypes)choice;
+            }
+            Console.WriteLine("\nPlease select one of the valid options.\n");
+        }
+    }
+    public static HeightTypes AskNPCHeightType()
+    {
+        int choice;
+
+        while (true)
+        {
+            Console.WriteLine("Choose between these height group options by typing their number:\n1 - Small\n2 - Average\n3 - Big\n");
+            
+            string? usertype = Console.ReadLine();
+            if (int.TryParse(usertype, out choice) && Enum.IsDefined(typeof(HeightTypes), choice))
+            {
+                return (HeightTypes)choice;
+            }
+            Console.WriteLine("\nPlease select one of the valid options.\n");
+        }
+    }
+    public static WeightTypes AskNPCWeightType()
+    {
+        int choice;
+
+        while (true)
+        {
+            Console.WriteLine("Choose between these weight group options by typing their number:\n1 - Slim\n2 - Average\n3 - Fat\n");
+            
+            string? usertype = Console.ReadLine();
+            if (int.TryParse(usertype, out choice) && Enum.IsDefined(typeof(WeightTypes), choice))
+            {
+                return (WeightTypes)choice;
             }
             Console.WriteLine("\nPlease select one of the valid options.\n");
         }

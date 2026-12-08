@@ -1,12 +1,11 @@
 class DescriptionGenerator
 {
     public static readonly string[] japanesewoman = {"Sakura", "Hana", "Mizuki", "Yuki", "Akari", "Sayuri", "Naomi", "Megumi", "Himari", "Rin", "Yuna", "Rina", "Chihiro", "Mirai", "Mayumi", "Harumi", "Akemi", "Mahina", "Ayumi", "Misaki", "Natsuki", "Sachiko", "Mei", "Riko", "Hina", "Yoshiko", "Emi", "Mio", "Mina"};
-    public static readonly string[] organizations = {"Test"};
+    public static readonly string[] organizations = {"(None for now)"};
     public static readonly string[] gender = {"Female", "Male"};
-    //TODO age, height, weight
     public static readonly string[] hair = {"Black", "Red", "White", "Purple", "Blonde", "Brown", "Soft Black", "Dark Brown", "Chestnut Brown", "Copper", "Ginger", "Golden", "Golden Blond", "Ash Blond", "Platinum", "Grey", "Light Brown", "Platinum Blonde"};
-    public static readonly string[] eyes = {"Test"};
-    public static readonly string[] skin = {"Test"};
+    public static readonly string[] eyes = {"Black", "Brown", "Blue", "Red", "Green", "Purple", "Yellow"};
+    public static readonly string[] skin = {"White", "Black", "Brown"};
     public static readonly string[] hand = {"Right-Handed", "Left-Handed"};
     
     public static string NameSelector(NameTypes nameType)
@@ -87,10 +86,46 @@ class DescriptionGenerator
             int age = Random.Shared.Next(30, 49 + 1);
             return age;
         }
-        else
+        else //Old
         {
             int age = Random.Shared.Next(50, 75 + 1);
             return age;
+        }
+    }
+    public static int HeightSelector(HeightTypes heightType)
+    {
+        if (heightType == HeightTypes.Small)
+        {
+            int height = Random.Shared.Next(140, 160 + 1);
+            return height;
+        }
+        else if (heightType == HeightTypes.Average)
+        {
+            int height = Random.Shared.Next(161, 180 + 1);
+            return height;
+        }
+        else //Big
+        {
+            int height = Random.Shared.Next(181, 190 + 1);
+            return height;
+        }
+    }
+    public static int WeightSelector(WeightTypes weightType)
+    {
+        if (weightType == WeightTypes.Slim)
+        {
+            int weight = Random.Shared.Next(30, 45 + 1);
+            return weight;
+        }
+        else if (weightType == WeightTypes.Average)
+        {
+            int weight = Random.Shared.Next(46, 67 + 1);
+            return weight;
+        }
+        else //Fat
+        {
+            int weight = Random.Shared.Next(68, 90);
+            return weight;
         }
     }
     public static string HairSelector()
@@ -124,14 +159,14 @@ class DescriptionGenerator
         string handChoice = hand[arrayLocation];
         return handChoice;
     }
-    public static Description Generate(NameTypes nameType, AgeTypes ageType) //Esse método vai pegar todos os returns dos métodos acima e criar um novo objeto da Classe Description, com todas as propriedades definidas pelo Constructor.
+    public static Description Generate(NameTypes nameType, AgeTypes ageType, HeightTypes heightTypes, WeightTypes weightTypes) //Esse método vai pegar todos os returns dos métodos acima e criar um novo objeto da Classe Description, com todas as propriedades definidas pelo Constructor.
     {
         string name = DescriptionGenerator.NameSelector(nameType);
         string organization = DescriptionGenerator.OrganizationSelector();
         string gender = DescriptionGenerator.GenderSelector();
         int age = DescriptionGenerator.AgeSelector(ageType);
-        double height = 111;
-        double weight = 111;
+        int height = DescriptionGenerator.HeightSelector(heightTypes);
+        int weight = DescriptionGenerator.WeightSelector(weightTypes);
         string hair = DescriptionGenerator.HairSelector();
         string eyes = DescriptionGenerator.EyesSelector();
         string skin = DescriptionGenerator.SkinSelector();
