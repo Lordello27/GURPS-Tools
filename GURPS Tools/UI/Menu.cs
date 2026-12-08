@@ -18,7 +18,7 @@ class InitialMenu
 
         
     }
-    public static NameTypes AskNPCNameTypes()
+    public static NameTypes AskNPCNameType()
     {
         int choice;
 
@@ -30,6 +30,22 @@ class InitialMenu
             if (int.TryParse(usertype, out choice) && Enum.IsDefined(typeof(NameTypes), choice))
             {
                 return (NameTypes)choice;
+            }
+            Console.WriteLine("\nPlease select one of the valid options.\n");
+        }
+    }
+    public static AgeTypes AskNPCAgeType()
+    {
+        int choice;
+
+        while (true)
+        {
+            Console.WriteLine("Choose between these age group options by typing their number:\n1 - Young\n2 - Young Adult\n3 - Adult\n4 - Old Adult\n");
+            
+            string? usertype = Console.ReadLine();
+            if (int.TryParse(usertype, out choice) && Enum.IsDefined(typeof(AgeTypes), choice))
+            {
+                return (AgeTypes)choice;
             }
             Console.WriteLine("\nPlease select one of the valid options.\n");
         }

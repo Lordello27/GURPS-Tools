@@ -5,19 +5,21 @@
 // Console.WriteLine($"{DescriptionGenerator.HandSelector()}");
 while (true)
 {
-    NpcTypes userchoiceNPCTypes = InitialMenu.AskNPCType(); //Variável userchoiceNPCTypes, do tipo NpcTypes, é igual ao método do tipo/classe InitialMenu de nome AskType.
-    Console.WriteLine($"\n-------------------------\nYou have chosen: {userchoiceNPCTypes}\n-------------------------\n"); //Basicamente, estou salvando na variável userchoiceNPCTypes (enum) a operação da função AskType().
-    NameTypes userchoiceNameTypes = InitialMenu.AskNPCNameTypes();
-    Console.WriteLine($"\n-------------------------\nYou have chosen: {userchoiceNameTypes}\n-------------------------\n");
+    NpcTypes userChoiceNPCTypes = InitialMenu.AskNPCType(); //Variável userchoiceNPCTypes, do tipo NpcTypes, é igual ao método do tipo/classe InitialMenu de nome AskType.
+    Console.WriteLine($"\n-------------------------\nYou have chosen: {userChoiceNPCTypes}\n-------------------------\n"); //Basicamente, estou salvando na variável userchoiceNPCTypes (enum) a operação da função AskType().
+    NameTypes userChoiceNameTypes = InitialMenu.AskNPCNameType();
+    Console.WriteLine($"\n-------------------------\nYou have chosen: {userChoiceNameTypes}\n-------------------------\n");
+    AgeTypes userChoiceAgeTypes = InitialMenu.AskNPCAgeType();
+    Console.WriteLine($"\n-------------------------\nYou have chosen: {userChoiceAgeTypes}\n-------------------------\n");
 
-    PrimaryAttributes PA = PrimaryAttributesGenerator.Generate(userchoiceNPCTypes); //Uma variável PA (PrimaryAttributes) que chama a função Generate(Parâmetros - > userchoiceNPCTypes).
-    SecondaryAttributes SA = SecondaryAttributesGenerator.Generate(userchoiceNPCTypes);
-    Description DG = DescriptionGenerator.Generate(userchoiceNameTypes);
+    PrimaryAttributes PA = PrimaryAttributesGenerator.Generate(userChoiceNPCTypes); //Uma variável PA (PrimaryAttributes) que chama a função Generate(Parâmetros - > userchoiceNPCTypes).
+    SecondaryAttributes SA = SecondaryAttributesGenerator.Generate(userChoiceNPCTypes);
+    Description DG = DescriptionGenerator.Generate(userChoiceNameTypes, userChoiceAgeTypes);
 
-    Console.WriteLine($"{PA.ShowAttributes()}"); //Chama a função ShowAttributes.
-    Console.WriteLine($"{SA.ShowAttributes()}");
-    Console.WriteLine($"{DG.ShowAttributes()}");
-
+    Console.WriteLine(DG.ShowAttributes()); //Chama a função ShowAttributes.
+    Console.WriteLine(PA.ShowAttributes());
+    Console.WriteLine(SA.ShowAttributes());
+    
     while (true)
     {
 
@@ -29,7 +31,7 @@ while (true)
             break;
         }
 
-        if (option == "2")
+        else if (option == "2")
         {
             return;
         }
